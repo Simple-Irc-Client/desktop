@@ -1,10 +1,7 @@
-mod irc;
-
 use std::io::Write;
 use std::time::Duration;
 
-use irc::commands::{irc_connect, irc_disconnect, irc_send};
-use irc::state::IrcState;
+use sic_irc::tauri_bridge::IrcState;
 use tauri::Manager;
 use tauri::webview::PageLoadEvent;
 
@@ -35,9 +32,9 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(IrcState::default())
         .invoke_handler(tauri::generate_handler![
-            irc_connect,
-            irc_send,
-            irc_disconnect
+            sic_irc::irc_connect,
+            sic_irc::irc_send,
+            sic_irc::irc_disconnect
         ]);
 
     if smoke_test {
